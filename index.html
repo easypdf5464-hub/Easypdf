@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dc2626">
+<title>EasyPDF - Free PDF aur Form Tools</title>
+<meta name="description" content="Free PDF merge, split, compress, image to PDF, photo signature resizer, salary aur age calculator. Mobile aur computer dono pe.">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<style>
+:root{--c:#dc2626;--cd:#b91c1c;--bg:#f6f4f4;--card:#fff;--t:#1c1917;--m:#6b6460;--b:#e4dfdd}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.45}
+header{background:var(--c);color:#fff;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:28px;letter-spacing:.3px}
+header p{margin:6px 0 0;font-size:14px;opacity:.92}
+main{max-width:980px;margin:0 auto;padding:14px}
+.gt{margin:18px 4px 8px;font-size:15px;color:var(--m);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
+.tc{display:block;background:var(--card);border:1px solid var(--b);border-radius:14px;padding:16px 12px;text-decoration:none;color:var(--t);text-align:center;transition:.15s}
+.tc:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.tc .ic{font-size:30px}.tc b{display:block;margin-top:6px;font-size:15px}.tc span{display:block;font-size:12px;color:var(--m);margin-top:2px}
+.tool{display:none;max-width:620px;margin:0 auto;background:var(--card);border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tool.on{display:block}
+.back{display:inline-block;margin-bottom:10px;color:var(--c);text-decoration:none;font-size:14px;font-weight:600}
+h2{margin:0 0 4px;font-size:20px}
+.sub{color:var(--m);font-size:13px;margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--m);margin:12px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid var(--b);border-radius:10px;font-size:16px;background:#fff;color:var(--t)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:var(--c);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--cd)}
+.btn.alt{background:#fff;color:var(--c);border:1px solid var(--c)}
+.out{margin-top:14px;padding:12px;background:#fdf1f1;border-radius:10px;font-size:15px;word-break:break-word}
+.out b{font-size:17px}
+.warn{color:#b45309;font-size:13px;margin-top:8px}
+img.pv{max-width:100%;margin-top:12px;border:1px solid var(--b);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:6px 0;border-bottom:1px solid var(--b)}td:last-child{text-align:right}
+.fl{display:flex;align-items:center;gap:6px;padding:8px 10px;margin-top:6px;border:1px solid var(--b);border-radius:8px;font-size:14px}
+.fl span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl button{border:1px solid var(--b);background:#fff;border-radius:6px;padding:4px 9px;font-size:14px;cursor:pointer}
+.pgs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.pgs div{font-size:12px;text-align:center}
+.pgs a{color:var(--c)}
+footer{text-align:center;color:var(--m);font-size:12px;padding:20px 12px 34px}
+</style>
+</head>
+<body>
+<header><h1 id="brand"></h1><p>Free PDF aur form tools. Aapki files phone/computer se bahar nahi jaati.</p></header>
+<main>
+
+<div id="home"><div id="homegrid"></div></div>
+
+<!-- PDF TOOLS -->
+<section class="tool" id="img2pdf">
+<a class="back" href="#">&larr; Saare tools</a>
+<h2>Image to PDF</h2>
+<p class="sub">Photos chuno aur ek PDF bana lo. Order ke liye &uarr; &darr; use karo.</p>
+<input type="file" id="i2f" accept="image/*" multiple>
+<div id="i2l"></div>
+<button class="btn" id="i2go">PDF banao</button>
+<div id="i2o"></div>
+</section>
+
+<section class="tool" id="merge">
+<a class="back" href="#">&larr; Saare tools</a>
+<h2>Merge PDF</h2>
+<p class="sub">Kai PDF ko ek mein jodo. Ek-ek karke ya saath mein chuno.</p>
+<input type="file" id="mgf" accept="application/pdf" multiple>
+<div id="mgl"></div>
+<button class="btn" id="mggo">PDF jodo</button>
+<div id="mgo"></div>
+</section>
+
+<section class="tool" id="split">
+<a class="back" href="#">&larr; Saare tools</a>
+<h2>Split / Page Nikalo</h2>
+<p class="sub">PDF se sirf jo pages chahiye wo alag nikalo.</p>
+<input type="file" id="spf" accept="application/pdf">
+<label>Kaun se pages? (jaise 1-3,5,8-10)</label>
+<input type="text" id="spr" placeholder="1-3,5">
+<button class="btn" id="spgo">Pages nikalo</button>
+<div id="spo"></div>
+</section>
+
+<section class="tool" id="compress">
+<a class="back" href="#">&larr; Saare tools</a>
+<h2>Compress PDF</h2>
+<p class="sub">PDF ka size kam karo. Dhyan: isme pages image ban jaate hain, text select/copy nahi hota.</p>
+<input type="file" id="cmf" accept="application/pdf">
+<label>Kitna chhota?</label>
+<select id="cmq">
+<option value="1.4,0.65">Medium (achhi quality)</option>
+<option value="1.0,0.45">Zyada (bahut chhota)</option>
+</select>
+<button class="btn" id="cmgo">Compress karo</button>
+<div id="cmo"></div>
+</section>
+
+<section class="tool" id="pdf2jpg">
+<a class="back" href="#">&larr; Saare tools</a>
+<h2>PDF to JPG</h2>
+<p class="sub">PDF ke har page ko photo (JPG) bana lo.</p>
+<input type="file" id="pjf" accept="application/pdf">
+<button class="btn" id="pjgo">JPG banao</button>
+<div id="pjo"></div>
+</section>
+
+<!-- FORM TOOLS -->
+<section class="tool" id="resize">
+<a class="back" href="#">&larr; Saare tools</a>
+<h2>Photo / Signature Resizer</h2>
+<p class="sub">Form ke hisaab se size aur KB set karo.</p>
+<label>Photo / Signature chuno</label>
+<input type="file" id="rf" accept="image/*">
+<label>Preset</label>
+<select id="rp">
+<option value="200,230,50">Photo - 200x230 px, max 50 KB</option>
+<option value="140,60,20">Signature - 140x60 px, max 20 KB</option>
+<option value="300,300,100">Photo - 300x300 px, max 100 KB</option>
+<option value="custom">Custom (khud likho)</option>
+</select>
+<div class="row">
+<div><label>Width (px)</label><input type="number" id="rw" value="200"></div>
+<div><label>Height (px)</label><input type="number" id="rh" value="230"></div>
+<div><label>Max KB</label><input type="number" id="rk" value="50"></div>
+</div>
+<button class="btn" id="rgo">Resize karo</button>
+<div id="rout"></div>
+<p class="sub" style="margin-top:12px">Har form ke size alag hote hain, apne form ke instructions se match karke dekho.</p>
+</section>
+
+<!-- CALCULATORS -->
+<section class="tool" id="salary">
+<a class="back" href="#">&larr; Saare tools</a>
+<h2>In-hand Salary (Naya Tax Regime)</h2>
+<p class="sub">Andaza hai. Asli salary slip company ke hisaab se alag ho sakti hai.</p>
+<label>Monthly gross salary (Rs)</label>
+<input type="number" id="sg" placeholder="jaise 25000" inputmode="numeric">
+<div class="row">
+<div><label>PF / month (Rs)</label><input type="number" id="sp" value="0"></div>
+<div><label>Prof. tax / month (Rs)</label><input type="number" id="spt" value="0"></div>
+</div>
+<button class="btn" id="sgo">Calculate</button>
+<div id="sout"></div>
+</section>
+
+<section class="tool" id="age">
+<a class="back" href="#">&larr; Saare tools</a>
+<h2>Age Calculator</h2>
+<p class="sub">Exam eligibility ke liye kisi bhi date tak apni age dekho.</p>
+<label>Janam tithi</label><input type="date" id="ab">
+<label>Is date tak (as on)</label><input type="date" id="at">
+<button class="btn" id="ago">Age nikalo</button>
+<div id="aout"></div>
+</section>
+
+<section class="tool" id="words">
+<a class="back" href="#">&larr; Saare tools</a>
+<h2>Number to Words (Rupees)</h2>
+<p class="sub">Cheque ya form mein likhne ke liye. Lakh/crore system.</p>
+<label>Amount</label>
+<input type="number" id="nw" placeholder="jaise 125000.50" inputmode="decimal" step="0.01">
+<button class="btn" id="nwgo">Shabdon mein badlo</button>
+<div id="nout"></div>
+<button class="btn alt" id="ncp" style="display:none">Copy karo</button>
+</section>
+
+</main>
+<footer>&copy; <span id="yr"></span> <span id="brand2"></span> &middot; Calculators sirf jaankari ke liye</footer>
+
+<script>
+/* ===== YAHAN APNA NAAM BADLO ===== */
+var BRAND = "EasyPDF";
+/* ================================= */
+var $ = function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+document.title = BRAND + " - Free PDF aur Form Tools";
+$("brand").textContent = BRAND; $("brand2").textContent = BRAND; $("yr").textContent = new Date().getFullYear();
+
+// ---------- Home grid + routing ----------
+var GROUPS = [
+ ["PDF Tools",[
+  ["img2pdf","🖼️","Image to PDF","Photos se PDF"],
+  ["merge","📎","Merge PDF","PDF jodo"],
+  ["split","✂️","Split PDF","Pages nikalo"],
+  ["compress","🗜️","Compress PDF","Size kam karo"],
+  ["pdf2jpg","📷","PDF to JPG","Page se photo"]]],
+ ["Form Tools",[
+  ["resize","📐","Photo/Sign Resize","KB aur size set"]]],
+ ["Calculators",[
+  ["salary","💰","Salary","In-hand nikalo"],
+  ["age","🎂","Age","Exam eligibility"],
+  ["words","🔤","Number to Words","Cheque ke liye"]]]
+];
+(function(){
+  var h="";
+  GROUPS.forEach(function(g){
+    h+='<div class="gt">'+g[0]+'</div><div class="grid">';
+    g[1].forEach(function(t){h+='<a class="tc" href="#'+t[0]+'"><div class="ic">'+t[1]+'</div><b>'+t[2]+'</b><span>'+t[3]+'</span></a>'});
+    h+='</div>';
+  });
+  $("homegrid").innerHTML=h;
+})();
+function route(){
+  var h=location.hash.slice(1);
+  document.querySelectorAll(".tool").forEach(function(x){x.classList.remove("on")});
+  if(h && $(h) && $(h).classList.contains("tool")){$("home").style.display="none";$(h).classList.add("on")}
+  else{$("home").style.display="block"}
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route); route();
+
+// ---------- Helpers ----------
+function dl(blob,name){var u=URL.createObjectURL(blob);return '<a href="'+u+'" download="'+name+'"><button class="btn">Download karo</button></a>'}
+function kb(n){return n>1048576?(n/1048576).toFixed(2)+" MB":(n/1024).toFixed(1)+" KB"}
+function toBlob(c,q){return new Promise(function(r){c.toBlob(r,"image/jpeg",q)})}
+function needPdfLib(o){if(!window.PDFLib){$(o).innerHTML='<div class="warn">Library load nahi hui. Internet check karo aur page dobara kholo.</div>';return false}return true}
+function needPdfJs(o){if(!window.pdfjsLib){$(o).innerHTML='<div class="warn">Library load nahi hui. Internet check karo aur page dobara kholo.</div>';return false}
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";return true}
+function busy(o,m){$(o).innerHTML='<div class="out">'+m+'</div>'}
+function fail(o,e){console.error(e);$(o).innerHTML='<div class="warn">Nahi ho paya. File kharab ya password-wali ho sakti hai.</div>'}
+function fileList(inputId,listId){
+  var arr=[],inp=$(inputId),box=$(listId);
+  function draw(){
+    box.innerHTML="";
+    arr.forEach(function(f,i){
+      var d=document.createElement("div");d.className="fl";
+      d.innerHTML='<span>'+(i+1)+'. '+esc(f.name)+'</span>';
+      [["↑",function(){if(i>0){arr.splice(i-1,0,arr.splice(i,1)[0]);draw()}}],
+       ["↓",function(){if(i<arr.length-1){arr.splice(i+1,0,arr.splice(i,1)[0]);draw()}}],
+       ["✕",function(){arr.splice(i,1);draw()}]].forEach(function(b){
+        var btn=document.createElement("button");btn.textContent=b[0];btn.onclick=b[1];d.appendChild(btn)});
+      box.appendChild(d);
+    });
+  }
+  inp.onchange=function(){Array.prototype.forEach.call(inp.files,function(f){arr.push(f)});inp.value="";draw()};
+  return arr;
+}
+function loadImg(file){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=URL.createObjectURL(file)})}
+
+// ---------- Image to PDF ----------
+var i2=fileList("i2f","i2l");
+$("i2go").onclick=async function(){
+  if(!i2.length){$("i2o").innerHTML='<div class="warn">Pehle photos chuno.</div>';return}
+  if(!needPdfLib("i2o"))return;
+  try{
+    busy("i2o","PDF ban rahi hai...");
+    var doc=await PDFLib.PDFDocument.create(),W=595.28,H=841.89,M=24;
+    for(var k=0;k<i2.length;k++){
+      var im=await loadImg(i2[k]),c=document.createElement("canvas");
+      c.width=im.naturalWidth;c.height=im.naturalHeight;
+      var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);
+      var jb=await toBlob(c,0.9),emb=await doc.embedJpg(await jb.arrayBuffer());
+      var s=Math.min((W-2*M)/emb.width,(H-2*M)/emb.height),w=emb.width*s,h=emb.height*s;
+      var pg=doc.addPage([W,H]);pg.drawImage(emb,{x:(W-w)/2,y:(H-h)/2,width:w,height:h});
+    }
+    var blob=new Blob([await doc.save()],{type:"application/pdf"});
+    $("i2o").innerHTML='<div class="out">Ban gayi: <b>'+i2.length+' page, '+kb(blob.size)+'</b></div>'+dl(blob,"images.pdf");
+  }catch(e){fail("i2o",e)}
+};
+
+// ---------- Merge ----------
+var mg=fileList("mgf","mgl");
+$("mggo").onclick=async function(){
+  if(mg.length<2){$("mgo").innerHTML='<div class="warn">Kam se kam 2 PDF chuno.</div>';return}
+  if(!needPdfLib("mgo"))return;
+  try{
+    busy("mgo","Jod rahe hain...");
+    var out=await PDFLib.PDFDocument.create();
+    for(var k=0;k<mg.length;k++){
+      var src=await PDFLib.PDFDocument.load(await mg[k].arrayBuffer(),{ignoreEncryption:true});
+      var pgs=await out.copyPages(src,src.getPageIndices());
+      pgs.forEach(function(p){out.addPage(p)});
+    }
+    var blob=new Blob([await out.save()],{type:"application/pdf"});
+    $("mgo").innerHTML='<div class="out">Jud gayi: <b>'+out.getPageCount()+' page, '+kb(blob.size)+'</b></div>'+dl(blob,"merged.pdf");
+  }catch(e){fail("mgo",e)}
+};
+
+// ---------- Split ----------
+$("spgo").onclick=async function(){
+  var f=$("spf").files[0],r=$("spr").value.trim();
+  if(!f||!r){$("spo").innerHTML='<div class="warn">PDF chuno aur pages likho (jaise 1-3,5).</div>';return}
+  if(!needPdfLib("spo"))return;
+  try{
+    var src=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true}),n=src.getPageCount(),idx=[];
+    r.split(",").forEach(function(p){
+      p=p.trim();if(!p)return;
+      var m=p.split("-"),a=+m[0],b=m.length>1?+m[1]:a;
+      if(!a||!b||a<1||b>n||a>b)throw new Error("range");
+      for(var i=a;i<=b;i++)idx.push(i-1);
+    });
+    if(!idx.length)throw new Error("range");
+    var out=await PDFLib.PDFDocument.create(),pgs=await out.copyPages(src,idx);
+    pgs.forEach(function(p){out.addPage(p)});
+    var blob=new Blob([await out.save()],{type:"application/pdf"});
+    $("spo").innerHTML='<div class="out">Ho gaya: <b>'+idx.length+' page, '+kb(blob.size)+'</b></div>'+dl(blob,"split.pdf");
+  }catch(e){
+    if(e.message==="range"){$("spo").innerHTML='<div class="warn">Pages galat hain. Is PDF mein pages sahi range mein likho, jaise 1-3,5.</div>'}
+    else fail("spo",e);
+  }
+};
+
+// ---------- Compress ----------
+$("cmgo").onclick=async function(){
+  var f=$("cmf").files[0];
+  if(!f){$("cmo").innerHTML='<div class="warn">Pehle PDF chuno.</div>';return}
+  if(!needPdfLib("cmo")||!needPdfJs("cmo"))return;
+  var q=$("cmq").value.split(",").map(Number);
+  try{
+    var pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+    var out=await PDFLib.PDFDocument.create();
+    for(var i=1;i<=pdf.numPages;i++){
+      busy("cmo","Page "+i+" / "+pdf.numPages+" ho raha hai...");
+      var pg=await pdf.getPage(i),v1=pg.getViewport({scale:1}),v=pg.getViewport({scale:q[0]});
+      var c=document.createElement("canvas");c.width=v.width;c.height=v.height;
+      var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:x,viewport:v}).promise;
+      var emb=await out.embedJpg(await (await toBlob(c,q[1])).arrayBuffer());
+      out.addPage([v1.width,v1.height]).drawImage(emb,{x:0,y:0,width:v1.width,height:v1.height});
+    }
+    var blob=new Blob([await out.save()],{type:"application/pdf"});
+    var m='<div class="out">Pehle: <b>'+kb(f.size)+'</b><br>Ab: <b>'+kb(blob.size)+'</b></div>';
+    if(blob.size>=f.size)m+='<div class="warn">Is PDF ka size kam nahi hua. "Zyada" option try karo ya original hi rakho.</div>';
+    else m+=dl(blob,"compressed.pdf");
+    $("cmo").innerHTML=m;
+  }catch(e){fail("cmo",e)}
+};
+
+// ---------- PDF to JPG ----------
+$("pjgo").onclick=async function(){
+  var f=$("pjf").files[0];
+  if(!f){$("pjo").innerHTML='<div class="warn">Pehle PDF chuno.</div>';return}
+  if(!needPdfJs("pjo"))return;
+  try{
+    var pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+    var html='<div class="pgs">';
+    for(var i=1;i<=pdf.numPages;i++){
+      busy("pjo","Page "+i+" / "+pdf.numPages+"...");
+      var pg=await pdf.getPage(i),v=pg.getViewport({scale:2});
+      var c=document.createElement("canvas");c.width=v.width;c.height=v.height;
+      var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:x,viewport:v}).promise;
+      var u=URL.createObjectURL(await toBlob(c,0.9));
+      html+='<div><img class="pv" style="margin-top:0" src="'+u+'" alt="page '+i+'"><a href="'+u+'" download="page-'+i+'.jpg">Page '+i+' download</a></div>';
+    }
+    $("pjo").innerHTML=html+'</div>';
+  }catch(e){fail("pjo",e)}
+};
+
+// ---------- Photo / Signature resizer ----------
+$("rp").onchange=function(){
+  if(this.value==="custom")return;
+  var p=this.value.split(",");$("rw").value=p[0];$("rh").value=p[1];$("rk").value=p[2];
+};
+$("rgo").onclick=async function(){
+  var f=$("rf").files[0],out=$("rout");
+  if(!f){out.innerHTML='<div class="warn">Pehle photo chuno.</div>';return}
+  var w=+$("rw").value,h=+$("rh").value,maxKB=+$("rk").value;
+  if(!w||!h||!maxKB){out.innerHTML='<div class="warn">Width, height aur KB bharo.</div>';return}
+  busy("rout","Ho raha hai...");
+  try{
+    var img=await loadImg(f),c=document.createElement("canvas");c.width=w;c.height=h;
+    var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+    var lo=0.05,hi=0.95,best=await toBlob(c,lo);
+    if(best.size/1024<=maxKB){
+      for(var i=0;i<8;i++){var mid=(lo+hi)/2,b=await toBlob(c,mid);if(b.size/1024<=maxKB){best=b;lo=mid}else{hi=mid}}
+    }
+    var u=URL.createObjectURL(best);
+    var msg='<div class="out">Size: <b>'+w+'x'+h+' px</b><br>File: <b>'+(best.size/1024).toFixed(1)+' KB</b></div>';
+    if(best.size/1024>maxKB)msg+='<div class="warn">Itne chhote size mein '+maxKB+' KB se kam nahi ho paya. Dusri ya saaf photo try karo.</div>';
+    msg+='<img class="pv" src="'+u+'" alt="preview"><a href="'+u+'" download="resized.jpg"><button class="btn">Download karo (JPG)</button></a>';
+    out.innerHTML=msg;
+  }catch(e){out.innerHTML='<div class="warn">Image khul nahi payi.</div>'}
+};
+
+// ---------- Salary (new regime, approx) ----------
+function inr(n){return "Rs "+Math.round(n).toLocaleString("en-IN")}
+function newTax(ti){
+  var s=[[400000,0],[400000,.05],[400000,.10],[400000,.15],[400000,.20],[400000,.25],[Infinity,.30]],t=0,left=ti;
+  for(var i=0;i<s.length&&left>0;i++){var a=Math.min(left,s[i][0]);t+=a*s[i][1];left-=a}
+  if(ti<=1200000)t=0;else if(t>ti-1200000)t=ti-1200000;
+  return t*1.04;
+}
+$("sgo").onclick=function(){
+  var g=+$("sg").value,pf=+$("sp").value||0,pt=+$("spt").value||0;
+  if(!g){$("sout").innerHTML='<div class="warn">Salary bharo.</div>';return}
+  var annual=g*12,ti=Math.max(0,annual-75000),tax=newTax(ti),inhand=g-pf-pt-tax/12;
+  $("sout").innerHTML='<div class="out"><table>'+
+  '<tr><td>Saalana gross</td><td>'+inr(annual)+'</td></tr>'+
+  '<tr><td>Taxable income (75,000 std. deduction ke baad)</td><td>'+inr(ti)+'</td></tr>'+
+  '<tr><td>Saalana tax (cess ke saath)</td><td>'+inr(tax)+'</td></tr>'+
+  '<tr><td>Monthly tax</td><td>'+inr(tax/12)+'</td></tr>'+
+  '<tr><td><b>Monthly in-hand</b></td><td><b>'+inr(inhand)+'</b></td></tr></table></div>'+
+  '<p class="sub" style="margin-top:8px">Nayi regime ke slabs ke hisaab se andaza. Sahi tax ke liye CA ya official income tax site dekho.</p>';
+};
+
+// ---------- Age ----------
+$("at").value=new Date().toISOString().slice(0,10);
+$("ago").onclick=function(){
+  var b=$("ab").value,t=$("at").value;
+  if(!b||!t){$("aout").innerHTML='<div class="warn">Dono dates bharo.</div>';return}
+  var d1=new Date(b),d2=new Date(t);
+  if(d2<d1){$("aout").innerHTML='<div class="warn">"Is date tak" janam tithi ke baad honi chahiye.</div>';return}
+  var y=d2.getFullYear()-d1.getFullYear(),m=d2.getMonth()-d1.getMonth(),d=d2.getDate()-d1.getDate();
+  if(d<0){m--;d+=new Date(d2.getFullYear(),d2.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  $("aout").innerHTML='<div class="out">Age: <b>'+y+' saal, '+m+' mahine, '+d+' din</b></div>';
+};
+
+// ---------- Number to words (Indian) ----------
+var ON=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+var TN=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+function b100(n){return n<20?ON[n]:TN[Math.floor(n/10)]+(n%10?" "+ON[n%10]:"")}
+function b1000(n){var s="";if(n>=100){s=ON[Math.floor(n/100)]+" Hundred";n%=100;if(n)s+=" "}return s+(n?b100(n):"")}
+function words(n){
+  if(n===0)return "Zero";
+  var p=[],cr=Math.floor(n/1e7);n%=1e7;
+  var lk=Math.floor(n/1e5);n%=1e5;
+  var th=Math.floor(n/1e3);n%=1e3;
+  if(cr)p.push(b1000(cr)+" Crore");
+  if(lk)p.push(b100(lk)+" Lakh");
+  if(th)p.push(b100(th)+" Thousand");
+  if(n)p.push(b1000(n));
+  return p.join(" ");
+}
+var lastW="";
+$("nwgo").onclick=function(){
+  var v=$("nw").value;
+  if(v===""||+v<0||+v>=1e10){$("nout").innerHTML='<div class="warn">0 se 99,99,99,999 ke beech amount bharo.</div>';return}
+  var parts=(+v).toFixed(2).split("."),r=+parts[0],p=+parts[1];
+  var s="Rupees "+words(r);if(p)s+=" and "+b100(p)+" Paise";s+=" Only";lastW=s;
+  $("nout").innerHTML='<div class="out"><b>'+s+'</b></div>';
+  $("ncp").style.display="block";
+};
+$("ncp").onclick=function(){
+  if(navigator.clipboard)navigator.clipboard.writeText(lastW);
+  var t=this;t.textContent="Copy ho gaya";setTimeout(function(){t.textContent="Copy karo"},1500);
+};
+</script>
+</body>
+</html>
